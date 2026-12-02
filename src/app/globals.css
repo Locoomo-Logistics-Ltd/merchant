@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+/* ============================================================
+   LOCOOMO APP — DESIGN TOKENS
+   Continuity with the marketing site's brand palette, tuned for
+   operational software: calmer surfaces, blue reserved for action
+   and status rather than decoration.
+   ============================================================ */
+
+:root {
+  /* Brand */
+  --brand-blue: #006CDF;
+  --brand-blue-dark: #005CBE;
+  --brand-blue-light: #3D93E0;
+  --brand-navy: #000E2E;
+
+  /* Admin accent — the Admin module's design uses a distinct orange
+     accent (sidebar active state, CTAs) instead of brand-blue, kept
+     scoped to `admin-*` tokens so it never bleeds into the
+     User/Vendor/Rider surfaces that already rely on brand-blue. */
+  --admin-accent: #F0740A;
+  --admin-accent-dark: #C75F08;
+  --admin-accent-bg: #FFF1E6;
+
+  /* Status colors */
+  --status-success: #16A34A;
+  --status-success-bg: #ECFDF3;
+  --status-warning: #D97706;
+  --status-warning-bg: #FFFAEB;
+  --status-info: #006CDF;
+  --status-info-bg: #EBF4FF;
+  --status-danger: #DC2626;
+  --status-danger-bg: #FEF3F2;
+  --status-neutral: #6B7A99;
+  --status-neutral-bg: #F1F4F9;
+
+  /* Surfaces */
+  --bg-canvas: #F7F9FC;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #EEF3FA;
+  --bg-inset: #F1F5FB;
+
+  /* Text */
+  --text-primary: #0B1530;
+  --text-secondary: #4A5C7D;
+  --text-muted: #8A98B5;
+  --text-on-brand: #FFFFFF;
+
+  /* Borders */
+  --border-default: #E4EAF4;
+  --border-strong: #CBD7EA;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(11, 21, 48, 0.04);
+  --shadow-card: 0 2px 12px rgba(11, 21, 48, 0.06);
+  --shadow-raised: 0 8px 32px rgba(0, 108, 223, 0.14);
+  --shadow-nav: 0 -2px 16px rgba(11, 21, 48, 0.06);
+
+  /* Layout */
+  --app-max-width: 1180px;
+  --bottom-nav-height: 64px;
+  --top-bar-height: 64px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@theme inline {
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-blue-dark: var(--brand-blue-dark);
+  --color-brand-blue-light: var(--brand-blue-light);
+  --color-brand-navy: var(--brand-navy);
+
+  --color-admin-accent: var(--admin-accent);
+  --color-admin-accent-dark: var(--admin-accent-dark);
+  --color-admin-accent-bg: var(--admin-accent-bg);
+
+  --color-status-success: var(--status-success);
+  --color-status-success-bg: var(--status-success-bg);
+  --color-status-warning: var(--status-warning);
+  --color-status-warning-bg: var(--status-warning-bg);
+  --color-status-info: var(--status-info);
+  --color-status-info-bg: var(--status-info-bg);
+  --color-status-danger: var(--status-danger);
+  --color-status-danger-bg: var(--status-danger-bg);
+  --color-status-neutral: var(--status-neutral);
+  --color-status-neutral-bg: var(--status-neutral-bg);
+
+  --color-bg-canvas: var(--bg-canvas);
+  --color-bg-card: var(--bg-card);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-bg-inset: var(--bg-inset);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-on-brand: var(--text-on-brand);
+
+  --color-border-default: var(--border-default);
+  --color-border-strong: var(--border-strong);
+
+  --font-display: "Sora", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "DM Sans", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Sora", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Hide scrollbars on horizontally-scrolling chip rows, keep functionality */
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Tap feedback for interactive cards (mobile-first) */
+.tap-shrink {
+  transition: transform 0.15s ease;
+}
+.tap-shrink:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* SplashScreen (components/splash/SplashScreen.tsx) — the reduced-motion
+   override above already neutralizes both of these for anyone who's
+   asked for it, so no separate media query is needed here. */
+@keyframes splash-logo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.82) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes splash-wordmark-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-splash-logo {
+  animation: splash-logo-in 550ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-splash-wordmark {
+  animation: splash-wordmark-in 450ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 220ms;
+}
+
+/* OnboardingLayout (modules/user/components/auth/OnboardingLayout.tsx) —
+   decorative logistics scene on the login/role-select/create-account split
+   panel. The reduced-motion override above already neutralizes all three. */
+@keyframes locoomo-drive {
+  0%,
+  100% {
+    left: 0%;
+  }
+  50% {
+    left: calc(100% - 44px);
+  }
+}
+.animate-locoomo-drive {
+  animation: locoomo-drive 7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes locoomo-float {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-10px);
+    opacity: 0.9;
+  }
+}
+.animate-locoomo-float {
+  animation: locoomo-float 3.4s ease-in-out infinite;
+}
+
+@keyframes locoomo-pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+.animate-locoomo-pulse {
+  animation: locoomo-pulse 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* TrackPackageScreen (modules/user/components/tracking/) — the
+   Delivery Journey card's fill-in-on-mount progress bar and the
+   staggered entrance of the tracking screen's sections. Both are pure
+   CSS (no JS mount-state) so there's nothing for the
+   reduced-motion override above to race against — it just shortens
+   these to ~0ms like everything else. */
+@keyframes locoomo-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.animate-locoomo-fill {
+  transform-origin: left;
+  animation: locoomo-fill 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes locoomo-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-locoomo-fade-up {
+  animation: locoomo-fade-up 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
